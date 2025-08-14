@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Lojas Disponíveis</h2>
+    </div>
+    <div class="card-grid">
+        {% for voucher in vouchers %}
+        <div class="store-card">
+            <h3>{{ voucher.loja }}</h3>
+            <p>{{ voucher.quantidade }} disponíveis</p>
+            <p>A partir de {{ voucher.preco|currency }}</p>
+            <a href="{{ url_for('buy', loja=voucher.loja) }}" class="btn btn-buy">Comprar</a>
+        </div>
+        {% else %}
+        <p>Nenhum voucher disponível no momento.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

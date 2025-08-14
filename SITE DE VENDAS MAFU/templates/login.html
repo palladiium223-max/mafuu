@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Login{% endblock %}
+{% block auth_content %}
+    <h1 class="glow-text">MAFU171</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ 'error-flash' if category == 'error' else 'success-flash' }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <div class="card">
+        <form method="POST" action="{{ url_for('login') }}" autocomplete="off">
+            <input type="email" name="email" placeholder="Seu email" required class="input-field"/>
+            <input type="password" name="password" placeholder="Senha" required class="input-field"/>
+            <button type="submit" class="btn btn-full">Entrar</button>
+        </form>
+    </div>
+    <p style="text-align:center; margin-top: 20px;">Não tem conta? <a href="{{ url_for('register') }}" class="link-text">Registre-se</a></p>
+{% endblock %}

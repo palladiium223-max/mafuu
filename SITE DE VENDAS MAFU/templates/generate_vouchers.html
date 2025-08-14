@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}Admin - Gerar Vouchers{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Gerar Vouchers</h2>
+    </div>
+    <form action="{{ url_for('generate_vouchers') }}" method="POST">
+        <label for="loja">Loja</label>
+        <select name="loja" id="loja" required class="input-field">
+            {% for loja in lojas %}
+            <option value="{{ loja }}">{{ loja|capitalize }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="logins">Logins (formato: login:senha:preço)</label>
+        <textarea name="logins" id="logins" placeholder="exemplo@email.com:senha123:19.90&#10;outro@email.com:outrasenha:25.50" required class="input-field"></textarea>
+        
+        <button type="submit" class="btn">Gerar</button>
+    </form>
+</div>
+{% endblock %}

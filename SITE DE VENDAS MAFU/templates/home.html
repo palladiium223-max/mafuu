@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<h1 class="glow-text">{{ filters.loja|title if filters.loja else 'Logins Disponíveis' }}</h1>
+
+<div class="pix-notice neon-border">
+    <p><strong>Aviso:</strong> Para recarregar, copie a chave Pix e envie o comprovante via WhatsApp.</p>
+    <div class="input-group">
+        <input type="text" id="pixKey" value="00020126480014br.gov.bcb.pix0126ricardo2510pires@gmail.com5204000053039865802BR5924Ricardo Pires De Camargo6009Sao Paulo62290525REC689C1C4841CCF42242155063044389" readonly>
+        <button onclick="copyToClipboard('pixKey', 'Chave Pix copiada!')">Copiar</button>
+    </div>
+    <p class="whatsapp-info">WhatsApp: <a href="https://wa.me/5511958030556" target="_blank" class="link-text"><strong>11958030556</strong></a> ou <a href="https://wa.me/5511946629415" target="_blank" class="link-text"><strong>11946629415</strong></a></p>
+</div>
+
+<div class="filters-container card">
+    <form method="get" action="{{ url_for('home') }}" class="filter-form">
+        {% if filters.loja %}
+            <input type="hidden" name="loja" value="{{ filters.loja }}">
+        {% endif %}
+        <input type="text" name="estado" placeholder="Filtrar por Estado (Ex: SP)" value="{{ filters.estado or '' }}" class="input-field">
+        <input type="text" name="cidade" placeholder="Filtrar por Cidade (Ex: Jandira)" value="{{ filters.cidade or '' }}" class="input-field">
+        <button type="submit" class="btn">Filtrar</button>
+        <a href="{{ url_for('home', loja=filters.loja) }}" class="btn" style="background-color: #8899a6;">Limpar</a>
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr><th>Loja</th><th>Email</th><th>Nome</th><th>Estado</th><th>Cidade</th><th>Preço</th><th>Ação</th></tr>
+        </thead>
+        <tbody>
+        {% for login in logins %}
+            {% set item_type = 'cookie' if 'ifood' in login.loja else 'login' %}
+            {% set preco = 5.00 if 'ifood' in login.loja else 3.00 if 'email sortido' in login.loja else 10.00 %}
+            <tr>
+                <td data-label="Loja">{{ login.loja|title }}</td>
+                <td data-label="Email">{{ login.email }}</td>
+                <td data-label="Nome">{{ login.name }}</td>
+                <td data-label="Estado">{{ login.state }}</td>
+                <td data-label="Cidade">{{ login.city }}</td>
+                <td data-label="Preço">{{ preco|currency }}</td>
+                <td class="action-cell">
+                    <form method="POST" action="{{ url_for('buy_login') }}" onsubmit="return confirm('Confirmar compra deste {{ item_type }} por {{ preco|currency }}?')">
+                        <input type="hidden" name="id" value="{{ login.id }}" />
+                        <button type="submit" class="buy-btn">Comprar</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7" style="text-align:center;">Nenhum item disponível com os filtros atuais.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function copyToClipboard(elementId, alertMsg) {
+    const textElement = document.getElementById(elementId);
+    textElement.select();
+    textElement.setSelectionRange(0, 99999);
+    try {
+        document.execCommand('copy');
+        alert(alertMsg || 'Copiado!');
+    } catch (err) { alert('Erro ao copiar.'); }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}Registrar{% endblock %}
+{% block auth_content %}
+    <h1 class="glow-text">Criar Conta</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ 'error-flash' if category == 'error' else 'success-flash' }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <div class="card">
+        <form method="POST" action="{{ url_for('register') }}" autocomplete="off">
+            <input type="text" name="name" placeholder="Seu nome" required class="input-field"/>
+            <input type="email" name="email" placeholder="Seu email" required class="input-field"/>
+            <input type="password" name="password" placeholder="Senha" required class="input-field"/>
+            <button type="submit" class="btn btn-full">Criar Conta</button>
+        </form>
+    </div>
+    <p style="text-align:center; margin-top: 20px;">Já tem conta? <a href="{{ url_for('login') }}" class="link-text">Faça login</a></p>
+{% endblock %}

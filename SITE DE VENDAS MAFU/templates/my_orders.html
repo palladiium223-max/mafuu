@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}Meus Pedidos{% endblock %}
+{% block content %}
+<h1 class="glow-text">Meus Pedidos</h1>
+<div class="order-grid">
+    {% for order in orders %}
+    <div class="order-card card">
+        <div class="order-card-header">
+            <h4>Pedido #{{ order.id }}</h4>
+            <p><strong>Loja:</strong> {{ order.login_loja|title }}</p>
+            <p><strong>Data da Compra:</strong> {{ order.created_at }}</p>
+        </div>
+        <div class="order-details">
+            <h5>Detalhes do Acesso</h5>
+            {% if 'ifood' in order.login_loja %}
+                <div class="cookie-details">
+                    <strong>Cookie de Acesso:</strong>
+                    <textarea id="cookie-{{ order.id }}" readonly>{{ order.login_senha }}</textarea>
+                    <button class="btn copy-btn" onclick="copyToClipboard('cookie-{{ order.id }}', 'Cookie copiado!')">Copiar Cookie</button>
+                </div>
+            {% else %}
+                <div class="login-details">
+                    <p><strong>Email:</strong> {{ order.login_email }}</p>
+                    <p><strong>Senha:</strong> {{ order.login_senha }}</p>
+                    <p><strong>CPF:</strong> {{ order.login_cpf }}</p>
+                    <p><strong>Nome:</strong> {{ order.login_name }}</p>
+                    <p><strong>Cidade:</strong> {{ order.login_city }} ({{ order.login_state }})</p>
+                    <p><strong>CEP:</strong> {{ order.login_zip }}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center;">
+        <p>Você ainda não fez nenhum pedido.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+function copyToClipboard(elementId, alertMsg) {
+    const textElement = document.getElementById(elementId);
+    if (textElement) {
+        textElement.select();
+        textElement.setSelectionRange(0, 99999);
+        try { document.execCommand('copy'); alert(alertMsg || 'Copiado!'); } catch (err) { alert('Erro ao copiar.'); }
+    }
+}
+</script>
+{% endblock %}

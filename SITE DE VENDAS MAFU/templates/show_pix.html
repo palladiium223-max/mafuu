@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}Pagar com PIX{% endblock %}
+{% block content %}
+<div class="card neon-border" style="text-align: center;">
+    <h2>Pague com PIX para Adicionar Saldo</h2>
+    <p>Use o seu aplicativo de banco para ler o QR Code ou copie o código abaixo.</p>
+    
+    <img src="data:image/png;base64,{{ qr_code_base64 }}" alt="PIX QR Code" style="max-width: 300px; margin: 20px auto; display: block; border-radius: 8px;">
+    
+    <h4>PIX Copia e Cola</h4>
+    <div class="input-group">
+        <input type="text" id="pixCode" value="{{ qr_code }}" readonly>
+        <button onclick="copyToClipboard('pixCode', 'Código PIX copiado!')">Copiar</button>
+    </div>
+    
+    <p style="margin-top: 20px; color: var(--text-muted);">
+        Após o pagamento, o seu saldo será atualizado automaticamente.
+        <br>
+        <a href="{{ url_for('wallet') }}" class="link-text">Voltar para a carteira</a>
+    </p>
+</div>
+
+<script>
+function copyToClipboard(elementId, alertMsg) {
+    const textElement = document.getElementById(elementId);
+    textElement.select();
+    textElement.setSelectionRange(0, 99999);
+    try {
+        document.execCommand('copy');
+        alert(alertMsg || 'Copiado!');
+    } catch (err) {
+        alert('Erro ao copiar.');
+    }
+}
+</script>
+{% endblock %}
